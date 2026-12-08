@@ -194,7 +194,7 @@ Measured from `vite build` on this project:
 
 | Build Mode | Main JS Bundle (`index-*.js`) | Separate `AgentPanel` Chunk | Notes |
 | :--- | :--- | :--- | :--- |
-| **Before `React.lazy`** (eager import) | `271.21 kB` (`85.40 kB` gzip) | None (bundled inside main JS) | All routes downloaded upfront |
+| **Before `React.lazy`** (eager import) | `273.43 kB` (`86.00 kB` gzip) | None (bundled inside main JS) | All routes downloaded upfront |
 | **After `React.lazy` + `Suspense`** | `274.61 kB` (`86.56 kB` gzip) | `AgentPanel-CKiWMapB.js` (`0.82 kB`, `0.43 kB` gzip) | `AgentPanel` chunk downloads only when `/agent` is opened |
 
 ### Cache Response-Time Table (`GET /api/v1/hubs`)

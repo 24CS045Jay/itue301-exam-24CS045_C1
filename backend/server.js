@@ -16,8 +16,16 @@ const app = express();
 
 // 1. Global request logger and body parsers
 app.use(requestLogger);
-app.use(cors());
+app.use(cors({ exposedHeaders: ['X-Cache'] }));
 app.use(express.json());
+
+// Root health-check route
+app.get('/', function (req, res) {
+  res.status(200).json({
+    success: true,
+    message: 'SwiftParcel API is running. Use /api/v1/hubs, /api/v1/auth, or /api/v1/parcels.'
+  });
+});
 
 // 2. API v1 Routers
 app.use('/api/v1/auth', authRoutes);
